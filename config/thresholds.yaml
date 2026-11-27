@@ -1,0 +1,90 @@
+# PayGuard thresholds. Starting values: tune with `make replay` on the first 70% of history.
+
+request_timeout_ms: 1500
+
+risk:
+  warn: 0.40
+  delay: 0.70
+  reject: 0.95            # also requires signals from >= 2 independent sources
+  agent_escalate: 0.55    # at agents/API (warn = allow there): warn becomes delay at/above this
+
+delay_minutes: 10
+
+windows:
+  recent_contact_minutes: 30
+  fake_credit_lookback_minutes: 60
+  ledger_match_tolerance_pct: 2
+
+first_time_lookback_days: 90
+
+amounts:
+  small_ghs: 100
+  large_share: 0.50
+  drain_share: 0.80
+  per_txn_limit_ghs: 10000   # DISCOVER the sandbox's real limit
+
+call_connect:
+  new_sim_days: 2
+  mass_calls_warn: 30
+  mass_calls_reject: 150
+
+sim_swap:
+  recent_hours: 48
+
+mule:
+  unique_senders_window_hours: 3
+  unique_senders_min: 6
+  flagged_inbound_min: 3
+
+pin_guessing:
+  wrong_pins: 3
+  window_minutes: 10
+
+limit_splitting:
+  window_minutes: 60
+  count_min: 4
+  near_limit_ratio: 0.90
+
+merchant:
+  new_days: 7
+
+reports:
+  min_for_warn: 1
+  min_for_reject: 3
+
+glance:
+  timeout_ms: 300
+  cache_ttl_s: 600
+  levels: { low: 1, medium: 2, high: 3 }   # report counts for MockGlance
+
+sms_rate_limit:
+  max_per_recipient: 3
+  window_minutes: 10
+
+heuristic_weights:
+  fake_credit_from_payee: 0.60
+  fake_credit_any: 0.30
+  payee_called_payer_recent: 0.25
+  payee_sms_payer_recent: 0.10
+  on_call_with_payee: 0.25
+  on_call_with_suspect: 0.20
+  first_time_recipient: 0.15
+  wallet_drain: 0.20
+  wallet_large: 0.10
+  payee_new_sim: 0.15
+  payee_mass_caller: 0.20
+  payer_sim_swap_recent: 0.30
+  payer_pin_reset_recent: 0.25
+  payee_glance_high: 0.35
+  payee_glance_medium: 0.15
+  payee_reported: 0.20
+  payee_mule_pattern: 0.30
+  rtp_first_time_requester: 0.20
+  merchant_new: 0.15
+  split_pattern: 0.20
+  known_recipient: -0.30
+  small_amount: -0.15
+
+model:
+  blend_model_weight: 0.6
+  blend_heuristic_weight: 0.4

@@ -1,0 +1,17 @@
+# Real Ghana prefixes (local format, without leading 0 / with 233). VERIFY against sandbox numbers:
+# if sandbox numbers don't follow these, route SMS by the network seen on the number's events.
+networks:
+  MTN: ["24", "25", "53", "54", "55", "59"]
+  TELECEL: ["20", "50"]
+  AT: ["26", "27", "56", "57"]
+
+# Sender IDs / numbers that are official and must never be flagged as fake senders.
+official_senders:
+  - "MobileMoney"
+  - "MTN"
+  - "Telecel"
+  - "AT"
+
+# Link domains that appear in genuine operator messages.
+official_link_domains:
+  - "mtnmymomo.onelink.me"

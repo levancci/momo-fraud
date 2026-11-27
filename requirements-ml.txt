@@ -1,0 +1,5 @@
+# Offline only (seed / replay / train). Not needed for the API in rules-only mode.
+-r requirements.txt
+scikit-learn>=1.5
+pandas>=2.2
+joblib>=1.4

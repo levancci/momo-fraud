@@ -1,0 +1,49 @@
+# PayGuard user-facing text. Grade-6 English. SMS <= 160 chars, warn text <= ~120 chars.
+# Twi/Ga/Ewe: placeholders only. A native speaker must write these. Do NOT machine-translate.
+# Placeholders: {amount} {payee} {payee_name} {user_name} {minutes} {short_code}
+
+sender_name: PayGuard
+
+en:
+  warn:
+    generic: "STOP. If someone on the phone is telling you what to press, hang up. It is a scam."
+    reversal_scam: "STOP. No money came from this number. Do not send it 'back'. Hang up if someone is telling you what to press."
+    pin_phishing: "STOP. MTN will never ask for your PIN. If someone on the phone asked for it, hang up."
+    fake_promo: "STOP. You never pay to receive a prize. This is a scam."
+    request_to_pay_abuse: "This is a request to TAKE money from you. Only approve if you are buying something."
+    fake_merchant: "Careful. This seller is new. Never pay before you see the goods."
+    relative_impersonation: "Is this really your family? Call them on their usual number before you send."
+    after_delay: "This payment was paused for your safety. If someone is telling you to send it, STOP."
+  call:
+    suspect_caller: "Warning: new number that called many people today. Never share your PIN."
+    reported_caller: "Warning: this number was reported for scams."
+  menu:
+    pin_reset_warning: "STOP. If someone on the phone asked you to change or share your PIN, hang up."
+  sms:
+    fake_credit_blocked: "PayGuard: A message saying you got GHS {amount} was fake. No money arrived. If anyone calls about it, it is a scam."
+    delay: "PayGuard: Your GHS {amount} payment to {payee} is paused {minutes} min. No money has left. If someone told you to send it, it is a scam."
+    guardian_request: "PayGuard: {user_name} is sending GHS {amount} to a new number. Dial {short_code} to allow or stop."
+    guardian_allowed: "PayGuard: Your guardian said OK. You can try your payment again."
+    guardian_stopped: "PayGuard: Your guardian stopped this payment. Your money is safe. Call them before you try again."
+    guardian_enrolled: "PayGuard: {user_name} chose you as their guardian. You'll get a text if they send money to a risky number."
+    reject:
+      reversal_scam: "PayGuard stopped your payment. The money you were told about never arrived. Do not send. Hang up on the caller."
+      mule_chain: "PayGuard paused activity on this account for review. Visit an MTN office with your Ghana Card."
+      pin_phishing: "PayGuard stopped this payment. MTN never asks for your PIN. If you shared it, change it now."
+      fake_promo: "PayGuard stopped this payment. You never pay to receive a prize."
+      default: "PayGuard stopped this payment to protect you. If this was a mistake, visit an agent with your Ghana Card."
+
+tw:
+  warn:
+    generic: "[TWI] STOP. If someone on the phone is telling you what to press, hang up. It is a scam."
+  # ... mirror every key from `en` with [TWI] placeholders
+
+ga:
+  warn:
+    generic: "[GA] STOP. If someone on the phone is telling you what to press, hang up. It is a scam."
+
+ee:
+  warn:
+    generic: "[EWE] STOP. If someone on the phone is telling you what to press, hang up. It is a scam."
+
+# Fallback: if a key is missing in a language, use `en`.
